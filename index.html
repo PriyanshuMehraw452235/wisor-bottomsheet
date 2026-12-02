@@ -145,12 +145,24 @@ button{font:inherit;color:inherit}
 .more{margin:16px auto 0;display:flex;align-items:center;gap:6px;color:#29be70;font-size:14px;font-weight:600;border:0;background:none}
 
 /* ---------- overlay & glows ---------- */
-.overlay{position:absolute;inset:0;background:rgba(22,24,24,.94);opacity:0;pointer-events:none;z-index:5}
-.overlay::before{content:"";position:absolute;left:-140px;top:-300px;width:670px;height:380px;background:radial-gradient(closest-side,rgba(7,247,255,.18),rgba(0,255,133,.06) 60%,transparent);filter:blur(44px)}
+.overlay{position:absolute;inset:0;background:rgba(26,26,26,.9);opacity:0;pointer-events:none;z-index:5}
+/* F transition (Figma aurora sweep): dark ellipse + blurred aurora, moved only by transform */
+.fx{position:absolute;left:0;top:0;width:390px;height:844px;z-index:6;pointer-events:none;transform-origin:0 0;display:none}
+.fx.on{display:block}
+.fx .fe{position:absolute;left:-310px;top:-154px;width:1009px;height:1063px;border-radius:50%;background:radial-gradient(closest-side,rgba(26,26,26,.9) 88%,rgba(26,26,26,.6) 94%,rgba(26,26,26,0) 100%);z-index:5;pointer-events:none;opacity:0;transform-origin:0 0;will-change:transform,opacity}
+.fx .fa{position:absolute;left:-140px;top:-479px;width:669px;height:486px;z-index:6;pointer-events:none;opacity:0;transform-origin:0 0;filter:blur(84px);will-change:transform,opacity}
+.fx .fa .cl{position:absolute;inset:0;opacity:.7}
+.fx .fa.bot{top:842px;height:366px}
+.fx .fa i{position:absolute;opacity:.4;border-radius:38%}
+.fx .fa .bm{background:linear-gradient(173deg,#0be2ff,#00ff85)}
+.fx .fa .cl.b .bm{background:linear-gradient(7deg,#0be2ff,#00ff85)}
+.fx .fa .cy{background:#07f7ff}
+/* resting overlay is a flat 90 % #1a1a1a — no teal haze */
+.overlay::before{display:none;content:"";position:absolute;left:-200px;top:-340px;width:790px;height:470px;background:radial-gradient(closest-side,rgba(7,247,255,.16),rgba(0,255,133,.07) 45%,rgba(0,255,133,.02) 75%,transparent)}
 .rise{position:absolute;left:0;top:0;border-radius:50%;z-index:6;pointer-events:none;opacity:0;will-change:transform,opacity;transform-origin:50% 50%;
-  background:radial-gradient(closest-side,rgba(11,226,255,0) 76%,rgba(11,226,255,.24) 87%,rgba(7,247,255,.14) 94%,rgba(11,226,255,0) 100%);filter:blur(28px)}
+  background:radial-gradient(closest-side,rgba(11,226,255,0) 70%,rgba(11,226,255,.08) 78%,rgba(11,226,255,.2) 86%,rgba(7,247,255,.14) 93%,rgba(11,226,255,.04) 98%,rgba(11,226,255,0) 100%)}
 .rise::after{content:"";position:absolute;inset:0;border-radius:50%;transform:translate(9%,-2%) scale(.97);
-  background:radial-gradient(closest-side,rgba(0,255,133,0) 78%,rgba(0,255,133,.2) 89%,rgba(0,255,133,.1) 95%,rgba(0,255,133,0) 100%)}
+  background:radial-gradient(closest-side,rgba(0,255,133,0) 73%,rgba(0,255,133,.06) 81%,rgba(0,255,133,.17) 89%,rgba(0,255,133,.09) 95%,rgba(0,255,133,0) 100%)}
 .cglow{position:absolute;left:-80px;right:-80px;bottom:-80px;height:520px;z-index:9;pointer-events:none;opacity:0;will-change:transform,opacity;
   background:radial-gradient(48% 34% at 20% 52%,rgba(11,226,255,.85),transparent 72%),radial-gradient(48% 34% at 76% 56%,rgba(0,255,133,.75),transparent 72%),radial-gradient(60% 40% at 50% 74%,rgba(7,247,255,.7),transparent 72%),linear-gradient(to top,rgba(0,214,160,.55),transparent 60%);filter:blur(30px)}
 .bglow{position:absolute;left:-60px;right:-60px;bottom:-60px;height:240px;z-index:9;pointer-events:none;opacity:0;
@@ -642,6 +654,17 @@ html.app-mode .island,html.app-mode .status,html.app-mode .home{display:none}
       <div class="dock-bg" id="dockBg"></div>
       <div class="overlay" id="overlay"></div>
       <div class="rise" id="rise"></div>
+      <div class="fx" id="fx" aria-hidden="true">
+        <div class="fe"></div>
+    <div class="fa">
+      <div class="cl a"><i class="bm" style="left:1%;top:4.4%;width:84%;height:85%"></i><i class="cy" style="left:.7%;top:0;width:28%;height:49.5%"></i><i class="cy" style="left:59.6%;top:35.5%;width:28%;height:49.5%"></i><i class="cy" style="left:29.4%;top:20.5%;width:28%;height:49.5%"></i></div>
+      <div class="cl b"><i class="bm" style="left:13.2%;top:1.4%;width:84%;height:85%"></i><i class="cy" style="left:12.9%;top:50.5%;width:28%;height:49.5%"></i><i class="cy" style="left:71.7%;top:15%;width:28%;height:49.5%"></i><i class="cy" style="left:41.6%;top:30%;width:28%;height:49.5%"></i></div>
+    </div>
+    <div class="fa bot">
+      <div class="cl a"><i class="bm" style="left:1%;top:4.4%;width:84%;height:85%"></i><i class="cy" style="left:.7%;top:0;width:28%;height:49.5%"></i><i class="cy" style="left:59.6%;top:35.5%;width:28%;height:49.5%"></i><i class="cy" style="left:29.4%;top:20.5%;width:28%;height:49.5%"></i></div>
+      <div class="cl b"><i class="bm" style="left:13.2%;top:1.4%;width:84%;height:85%"></i><i class="cy" style="left:12.9%;top:50.5%;width:28%;height:49.5%"></i><i class="cy" style="left:71.7%;top:15%;width:28%;height:49.5%"></i><i class="cy" style="left:41.6%;top:30%;width:28%;height:49.5%"></i></div>
+    </div>
+      </div>
       <div class="bglow" id="bglow"></div>
       <div class="cglow" id="cglow"></div>
 
@@ -825,10 +848,11 @@ function pose(m){
 let P = pose('preEntry');
 
 /* ===================== Animation engine (Figma springs & curves) ===================== */
-const SPRING = { entrance:{k:170,c:13}, open:{k:150,c:24}, gentle:{k:100,c:15}, quick:{k:300,c:20}, bouncy:{k:600,c:15}, slow:{k:80,c:20} };
+const SPRING = { morph:{k:170,c:26}, entrance:{k:170,c:13}, open:{k:150,c:24}, gentle:{k:100,c:15}, quick:{k:300,c:20}, bouncy:{k:600,c:15}, slow:{k:80,c:20} };
 const EASE = {
   inOut: t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2,
   sine: t => -(Math.cos(Math.PI * t) - 1) / 2,
+  smooth: t => t * t * t * (t * (t * 6 - 15) + 10),
   ios: (() => { const x1 = .32, y1 = .72, x2 = 0, y2 = 1;          // cubic-bezier(.32,.72,0,1) — iOS sheet & keyboard motion
     const B = (a, b, t) => 3*a*(1-t)*(1-t)*t + 3*b*(1-t)*t*t + t*t*t, dB = (a, b, t) => 3*a*(1-t)*(1-t) + 6*(b-a)*(1-t)*t + 3*(1-b)*t*t;
     return (x) => { let t = x; for (let i = 0; i < 8; i++){ const d = dB(x1, x2, t); if (Math.abs(d) < 1e-6) break; t -= (B(x1, x2, t) - x) / d; t = Math.min(1, Math.max(0, t)); } return B(y1, y2, t); }; })(),
@@ -960,9 +984,12 @@ function render(){
   rise.style.opacity = (rv > 0.001 && rv < 0.999) ? (Math.min(1, rv * 5, (1 - rv) * 2.2) * ovA).toFixed(3) : 0;
   // white base under the pill fades as the circle sweeps over it
   const coverage = rv >= 0.999 ? 1 : Math.max(0, Math.min(1, (R * 0.8 - (cy - dockTop)) / 60));
-  dockBg.style.opacity = 1 - ovA * coverage;
+  dockBg.style.opacity = (FX && FX.on) ? (1 - FX.c).toFixed(3) : 1 - ovA * coverage;
   // overlay + keyboard
-  overlay.style.opacity = Math.max(0, Math.min(1, P.ov));
+  // lighter while the overlay sweeps in (about half as dark), deepening to full darkness as the sweep completes
+  const rvT = Math.max(0, Math.min(1, P.rv)), deepen = Math.max(0, Math.min(1, (rvT - 0.35) / 0.65));
+  const sweepDim = rvT >= 0.999 ? 1 : 0.5 + 0.5 * deepen * deepen * (3 - 2 * deepen);
+  overlay.style.opacity = (Math.max(0, Math.min(1, P.ov)) * sweepDim).toFixed(3);
   overlay.style.pointerEvents = P.ov > 0.5 ? 'auto' : 'none';
   kbd.style.transform = `translateY(${(1 - P.kb) * 340}px)`;
   home.style.background = (state.mode === 'dash' || state.mode === 'collapsed') ? '#1a1a1a' : '#e0e0e0';
@@ -1467,18 +1494,114 @@ function cursorReveal(dur, live = () => true){
     })(t0);
   });
 }
+/* ===================== F transition (from the Transition Lab, approved) =====================
+   pill → input (smooth spring) · sheet overlaps the landing (fitted to the Figma recording) · light aurora wash, dark ellipse builds
+   · aurora fades as the sheet settles · header hidden while the sheet is only the input's container · content fades in as it settles
+   Hands over to the normal overlay (flat 90 % #1a1a1a) once settled. */
+const fxEl = $('#fx'), fxE = fxEl.querySelector('.fe'), fxA = fxEl.querySelector('.fa:not(.bot)'), fxB = fxEl.querySelector('.fa.bot');
+var FX = { on:false, c:0 };   // var: render() may run before this line on first paint
+const FXB = { FE:{ x:-310, y:-154, w:1009, h:1063 }, FA:{ x:-140, y:-479, w:669, h:486 },
+  v3:{ fe:{ x:-90, y:726, w:569, h:599, o:1 }, fa:{ x:-140, y:770, w:669, h:366, o:1 } },
+  end:{ fe:{ x:-370.5, y:-218, w:1130, h:1191, o:1 }, fa:{ x:-140, y:-479, w:669, h:486, o:.6 } } };
+function fxSpring(k, c){ let x = 0, v = 0; return { get x(){ return x; }, step(dt){ const n = 6, h = dt / n; for (let i = 0; i < n; i++){ v += (-k * (x - 1) - c * v) * h; x += v * h; } },
+  settled: () => Math.abs(x - 1) < .0006 && Math.abs(v) < .004 }; }
+function fxPaint(q, c, af){
+  const L = (a, b) => a + (b - a) * q, B = (A, Z) => ({ x:L(A.x, Z.x), y:L(A.y, Z.y), w:L(A.w, Z.w), h:L(A.h, Z.h), o:L(A.o, Z.o) });
+  const xf = (b, F) => `translate(${(b.x - F.x).toFixed(2)}px,${(b.y - F.y).toFixed(2)}px) scale(${(b.w / F.w).toFixed(4)},${(b.h / F.h).toFixed(4)})`;
+  const e = B(FXB.v3.fe, FXB.end.fe), a = B(FXB.v3.fa, FXB.end.fa);
+  fxE.style.transform = xf(e, FXB.FE); fxE.style.opacity = (c * e.o).toFixed(3);
+  fxA.style.transform = xf(a, FXB.FA); fxA.style.opacity = (c * a.o * af).toFixed(3);
+  fxA.querySelectorAll('.cl').forEach(el => el.style.opacity = L(.7, .9).toFixed(3));
+  fxB.style.opacity = (c * af).toFixed(3);
+  FX.c = c;
+}
+const FX_FIELD = ['fx','fy','fw','fh','fr','pill','fabX','wm'], FX_SHEET = ['sx','sy','sw','sh','srt','srb'];
+function fxRun(target){
+  return new Promise(res => {
+    const f0 = {}, s0 = { sx:S_HIDE.sx, sy:S_HIDE.sy, sw:S_HIDE.sw, sh:S_HIDE.sh, srt:S_HIDE.srt, srb:S_HIDE.srb };
+    FX_FIELD.forEach(k => f0[k] = P[k]);
+    const CONT = { sx:12, sy:bot(760), sw:366, sh:60, srt:20, srb:20 };      // the input's white container (Figma Variant3)
+    const g = fxSpring(170, 26); let sl = null, t2 = 0, t = 0, last = performance.now();
+    stripTok++; FX.on = true; fxEl.classList.add('on'); fxEl.style.transform = `scaleY(${(G.H / 844).toFixed(4)})`;
+    P.ov = 0; P.rv = 1; P.sop = 1; P.kb = 0; grab.style.opacity = '0'; scroll.style.opacity = '0'; fxPaint(0, 0, 1);
+    const sm = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+    (function frame(now){
+      const dt = Math.min(.1, (now - last) / 1000) / slow; last = now; t += dt * 1000;
+      g.step(dt);
+      if (!sl && t >= 260){ sl = fxSpring(250, 44); t2 = t; }
+      if (sl) sl.step(dt);
+      FX_FIELD.forEach(k => P[k] = f0[k] + (F_DOCK[k] - f0[k]) * g.x);
+      const q = sl ? sl.x : 0;
+      FX_SHEET.forEach(k => P[k] = sl ? CONT[k] + (target[k] - CONT[k]) * q : s0[k] + (CONT[k] - s0[k]) * g.x);
+      const ft = sl ? (t - t2 - 450) / 500 : 0, gt = sl ? (t - t2 - 280) / 400 : 0;
+      fxPaint(q, Math.max(0, Math.min(1, q)), 1 - sm(ft));
+      grab.style.opacity = Math.max(0, Math.min(1, (P.sh - 150) / 110)).toFixed(3);
+      scroll.style.opacity = sm(gt).toFixed(3);
+      render();
+      if (sl && sl.settled() && ft >= 1 && gt >= 1){
+        FX_SHEET.forEach(k => P[k] = target[k]); FX_FIELD.forEach(k => P[k] = F_DOCK[k]);
+        P.ov = 1; P.rv = 1; FX.on = false; fxEl.classList.remove('on');           // hand over to the flat 90 % overlay (identical look)
+        grab.style.opacity = ''; scroll.style.opacity = ''; render(); return res();
+      }
+      requestAnimationFrame(frame);
+    })(last);
+  });
+}
+const toBottomBtn = $('#toBottom');
+let stripTok = 0;
+function stripFadeIn(done, dur){                       // finishes the white strip's fade-in, in step with the bottom glow
+  const tok = ++stripTok, sm = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+  let t = done, last = performance.now(); FX.on = true;
+  (function frame(now){
+    if (tok !== stripTok) return;                       // a new open/close took over
+    t += Math.min(.1, (now - last) / 1000) / slow * 1000; last = now;
+    FX.c = 1 - sm(t / dur); render();
+    if (t >= dur){ FX.on = false; FX.c = 0; render(); return; }
+    requestAnimationFrame(frame);
+  })(last);
+}
+function fxClose(){
+  // One continuous morph: the sheet shrinks into the input's shape and keeps following it while the input becomes the pill.
+  return new Promise(res => {
+    stopAll(['sheet','field']);
+    const s0 = {}, f0 = {}; FX_SHEET.forEach(k => s0[k] = P[k]); FX_FIELD.forEach(k => f0[k] = P[k]);
+    const T = 960, sm = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+    let t = 0, last = performance.now(), glowed = false, tg = null;
+    P.sop = 1; toBottomBtn.style.visibility = 'hidden';               // the scroll-down arrow has its own CSS fade — just hide it
+    stripTok++; FX.on = true; FX.c = 1;                              // white strip under the pill stays hidden while the sheet collapses
+    (function frame(now){
+      const dt = Math.min(.1, (now - last) / 1000) / slow; last = now; t += dt * 1000;
+      const cu = EASE.ios(Math.min(1, t / 520));                 // sheet collapse: quick start, soft landing
+      const mp = sm((t - 540) / 420);                             // input → pill, only after the collapse has finished
+      // the input: (keyboard spot →) its docked spot, then into the pill
+      FX_FIELD.forEach(k => { const base = f0[k] + (F_DOCK[k] - f0[k]) * cu; P[k] = base + (F_PILL[k] - base) * mp; });   // input shortens and the FAB slides in together
+      // the sheet converges onto wherever the input is right now, so it is always tucking into the same shape
+      const tgt = { sx:P.fx, sy:P.fy, sw:P.fw, sh:P.fh, srt:P.fr, srb:P.fr };
+      FX_SHEET.forEach(k => P[k] = s0[k] + (tgt[k] - s0[k]) * cu);
+      P.sop = 1;                                                    // solid throughout — it is the same surface, just shrinking
+      if (!glowed && mp > .55){ glowed = true; tg = t; bottomGlow(); }
+      FX.c = tg === null ? 1 : 1 - sm((t - tg) / 700);              // white strip fades in with the green glow (0 → 1 over 0.7 s)
+      render();                                                     // redraw first, then fade header/content on top of it
+      sheet.style.boxShadow = '0 -2px 20px rgba(26,26,26,.14), 0 1px 3px rgba(26,26,26,.08)';   // keeps the shrinking sheet's edges readable
+      grab.style.opacity = Math.max(0, Math.min(1, (P.sh - 150) / 110)).toFixed(3);
+      scroll.style.opacity = (1 - sm(t / 160)).toFixed(3); toBottomBtn.style.opacity = scroll.style.opacity; toBottomBtn.style.pointerEvents = 'none';
+      if (t >= T){
+        Object.assign(P, pose('dash')); P.sop = 0; sheet.style.boxShadow = ''; render();
+        stripFadeIn(tg === null ? 0 : t - tg, 700);                  // keep easing the strip in after the pill lands
+        grab.style.opacity = ''; scroll.style.opacity = ''; toBottomBtn.style.opacity = ''; toBottomBtn.style.pointerEvents = ''; toBottomBtn.style.visibility = ''; return res();
+      }
+      requestAnimationFrame(frame);
+    })(last);
+  });
+}
 async function openFromFab(){
   if (state.busy) return; state.busy = true;
   const hasChat = state.convo.length > 0;
   stopAll(['sheet','field','ov','kb']);
+  stopAll(['rv']);
   P = { ...P, ...S_HIDE };
-  animate(['field'], pose('dock'), { spring:'open' });          // pill → input
-  await wait(160);                                               // sheet + overlay start while the input is still settling
   setMode(hasChat ? contentMode() : 'default');
-  P.ov = 1; P.rv = 0; P.sop = 1;
-  animate(['rv'], { rv:1 }, { type:'tween', dur:1050, ease:'sine' });   // overlay + gradient: slower, ease in & out
-  await wait(380);                                                       // gradient leads…
-  await settle(['sheet'], pose(state.mode), { type:'tween', dur:700, ease:'inOut' });  // …then the sheet glides in, no overshoot
+  await fxRun(pose(state.mode));                                  // F transition
   state.busy = false;
   if (!hasChat){ await wait(350); if (state.mode === 'default') ta.focus(); }
 }
@@ -1487,14 +1610,10 @@ async function openFromAction(q = LONG_Q, kind = 'long', html = ''){
   stopAll(['sheet','field','ov','kb']);
   await wait(200);
   state.convo.push({ q, a:null, html }); renderContent(); scrollY = 0;
+  stopAll(['rv']);
   P = { ...P, ...S_HIDE };
-  animate(['field'], pose('dock'), { spring:'open' });
-  await wait(160);
   setMode('thinking');
-  P.ov = 1; P.rv = 0; P.sop = 1;
-  animate(['rv'], { rv:1 }, { type:'tween', dur:1050, ease:'sine' });   // overlay + gradient: slower, ease in & out
-  await wait(380);
-  await settle(['sheet'], pose('thinking'), { type:'tween', dur:700, ease:'inOut' });
+  await fxRun(pose('thinking'));                                  // F transition
   await wait(1400);
   finishAnswer(state.convo[state.convo.length-1], kind);
 }
@@ -1513,11 +1632,9 @@ async function closeSheet(){
     grab.style.transition = ''; grab.style.opacity = '';
   } else {
     animate(['kb'], { kb:0 }, { type:'tween', dur:440, ease:'ios' });
-    animate(['field'], pose('dock'), { spring:'open' });
-    animate(['ov'], { ov:0 }, { type:'tween', dur:480, ease:'inOut' });            // overlay + gradient fade out where they are
-    await settle(['sheet'], { ...pose('dock'), rv:1 }, { spring:'open' });      // sheet sinks behind the input; overlay shape stays put
-    bottomGlow(); setMode('dash');
-    await go(['field'], pose('dash'), { spring:'open' });
+    animate(['ov'], { ov:0 }, { type:'tween', dur:420, ease:'inOut' });            // overlay fades out where it is
+    await fxClose();                                                              // sheet → input → pill, one continuous morph
+    setMode('dash');
   }
   if (!state.convo.length || state.convo.every(t => t.a === null)) { state.convo = []; renderContent(); }
   state.busy = false; render();
