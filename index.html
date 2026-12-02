@@ -307,7 +307,7 @@ button{font:inherit;color:inherit}
 
 @media (max-width:820px){.app{padding:12px;gap:16px}.panel{order:2;flex-basis:100%}}
 /* ---------- app mode (full-screen on a phone) ---------- */
-html.app-mode{padding:0;height:calc(100% + env(safe-area-inset-top,0px));overflow:hidden;background:#fff}
+html.app-mode{padding:0;height:calc(100% + env(safe-area-inset-top,0px));overflow:hidden;background:#163b44}  /* iOS tints its status-bar edge from this colour — keep it the header's teal, never white */
 html.app-mode body{position:fixed;left:0;top:0;width:100%;height:calc(100% + env(safe-area-inset-top,0px));overflow:hidden;overscroll-behavior:none;background:linear-gradient(#163b44 50%,#fff 50%);touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 html.app-mode .app{display:block;padding:0;min-height:0}
 html.app-mode .panel{display:none}
@@ -1975,6 +1975,7 @@ function setDash(y){
     const light = (0.299*r + 0.587*g + 0.114*b) > 150;
     status.classList.toggle('dark', light);
     if (themeMeta) themeMeta.setAttribute('content', col);
+    document.documentElement.style.backgroundColor = col;     // iOS 26 home-screen apps tint the top edge from the page background
   }
 }
 function dashGlide(){
